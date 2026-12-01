@@ -1,2 +1,5 @@
 .aoc-session
 input.txt
+
+# puzzle text belongs only on adventofcode.com
+/[0-9][0-9][0-9][0-9]/*/README.md
