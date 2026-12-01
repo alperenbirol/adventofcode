@@ -98,20 +98,27 @@ func main() {
 }
 `
 
-// scaffold sets up a Go module with a hello-world main.go in dir. Existing
-// files are left untouched so re-fetching never clobbers a solution.
+// scaffold sets up a Go module in dir with a hello-world main package per
+// puzzle part (part1/, part2/). Existing files are left untouched so
+// re-fetching never clobbers a solution.
 func scaffold(dir string, year, day int) error {
 	if _, err := os.Stat(filepath.Join(dir, "go.mod")); os.IsNotExist(err) {
 		if err := goCmd(dir, "mod", "init", fmt.Sprintf("aoc/%d/day%d", year, day)); err != nil {
 			return err
 		}
-		// link the shared packages in <out>/common (dir is <out>/<year>/<day>)
+		// link the shared packages in tools/common (dir is <out>/<year>/<day>)
 		if err := goCmd(dir, "mod", "edit", "-require=aoc/common@v0.0.0", "-replace=aoc/common=../../tools/common"); err != nil {
 			return err
 		}
 	}
-	mainPath := filepath.Join(dir, "main.go")
-	if _, err := os.Stat(mainPath); os.IsNotExist(err) {
+	for _, part := range []string{"part1", "part2"} {
+		mainPath := filepath.Join(dir, part, "main.go")
+		if _, err := os.Stat(mainPath); !os.IsNotExist(err) {
+			continue
+		}
+		if err := os.MkdirAll(filepath.Dir(mainPath), 0o755); err != nil {
+			return err
+		}
 		if err := os.WriteFile(mainPath, []byte(mainTemplate), 0o644); err != nil {
 			return err
 		}

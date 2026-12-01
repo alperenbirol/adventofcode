@@ -1,0 +1,150 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "AoC: solve open day",
+      "detail": "go run . in the folder of the file you have open (part1/ or part2/)",
+      "type": "shell",
+      "command": "go run .",
+      "options": {
+        "cwd": "${fileDirname}",
+        "statusbar": {
+          "label": "$(play) Solve"
+        },
+        "shell": {
+          "executable": "powershell.exe",
+          "args": [
+            "-NoProfile",
+            "-Command"
+          ]
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "AoC: part 1 today",
+      "type": "shell",
+      "command": "just part1",
+      "options": {
+        "statusbar": {
+          "label": "$(calendar) Part 1"
+        },
+        "shell": {
+          "executable": "powershell.exe",
+          "args": [
+            "-NoProfile",
+            "-Command"
+          ]
+        }
+      },
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "AoC: part 2 today",
+      "type": "shell",
+      "command": "just part2",
+      "options": {
+        "statusbar": {
+          "label": "$(calendar) Part 2"
+        },
+        "shell": {
+          "executable": "powershell.exe",
+          "args": [
+            "-NoProfile",
+            "-Command"
+          ]
+        }
+      },
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "AoC: fetch today",
+      "type": "shell",
+      "command": "just today",
+      "options": {
+        "statusbar": {
+          "label": "$(cloud-download) Fetch today"
+        },
+        "shell": {
+          "executable": "powershell.exe",
+          "args": [
+            "-NoProfile",
+            "-Command"
+          ]
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "AoC: solve day…",
+      "type": "shell",
+      "command": "just part${input:part} ${input:year} ${input:day}",
+      "options": {
+        "statusbar": {
+          "label": "$(debug-alt) Solve…"
+        },
+        "shell": {
+          "executable": "powershell.exe",
+          "args": [
+            "-NoProfile",
+            "-Command"
+          ]
+        }
+      },
+      "problemMatcher": [
+        "$go"
+      ]
+    },
+    {
+      "label": "AoC: fetch day…",
+      "type": "shell",
+      "command": "just fetch ${input:year} ${input:day}",
+      "options": {
+        "statusbar": {
+          "label": "$(cloud-download) Fetch…"
+        },
+        "shell": {
+          "executable": "powershell.exe",
+          "args": [
+            "-NoProfile",
+            "-Command"
+          ]
+        }
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "year",
+      "type": "promptString",
+      "description": "Year",
+      "default": "2026"
+    },
+    {
+      "id": "day",
+      "type": "promptString",
+      "description": "Day"
+    },
+    {
+      "id": "part",
+      "type": "pickString",
+      "description": "Part",
+      "options": [
+        "1",
+        "2"
+      ],
+      "default": "1"
+    }
+  ]
+}

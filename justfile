@@ -12,6 +12,15 @@ fetch year day:
 today:
     go -C tools/fetch run . -out ../..
 
-# run a day's solution (defaults to today), e.g. `just solve 2026 1`
-solve year=datetime("%Y") day=datetime("%-d"):
-    @$d = Get-ChildItem -Directory '{{year}}' -Filter '{{day}}-*' -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $d) { Write-Host 'no folder for {{year}} day {{day}}, run: just fetch {{year}} {{day}}'; exit 1 }; go -C $d.FullName run .
+# run part 1 of a day (defaults to today), e.g. `just part1 2026 1`
+part1 year=datetime("%Y") day=datetime("%-d"): (_run "1" year day)
+
+# run part 2 of a day (defaults to today), e.g. `just part2 2026 1`
+part2 year=datetime("%Y") day=datetime("%-d"): (_run "2" year day)
+
+# run both parts of a day (defaults to today)
+solve year=datetime("%Y") day=datetime("%-d"): (_run "1" year day) (_run "2" year day)
+
+[private]
+_run part year day:
+    @$d = Get-ChildItem -Directory '{{year}}' -Filter '{{day}}-*' -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $d) { Write-Host 'no folder for {{year}} day {{day}}, run: just fetch {{year}} {{day}}'; exit 1 }; Write-Host '--- {{year}} day {{day}} part {{part}}'; go -C $d.FullName run ./part{{part}}
