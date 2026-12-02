@@ -2,3 +2,5 @@ just realized im addicted to vibecoding, so gonna do this the old fashioned way,
 
 trying my hand at how i used to code and remembering the good old days, when there was no gen ai, so each solution is my own.
 turns out, shits get rusty yo, gotta do these more often, day 1 was not a good experience, as you can see from the solution xd
+
+day 2 was a tad bit more comfortable, although it was a noticeably easier puzzle
