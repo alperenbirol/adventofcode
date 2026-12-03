@@ -4,3 +4,5 @@ trying my hand at how i used to code and remembering the good old days, when the
 turns out, shits get rusty yo, gotta do these more often, day 1 was not a good experience, as you can see from the solution xd
 
 day 2 was a tad bit more comfortable, although it was a noticeably easier puzzle
+
+yeesh day 3 kinda rough but fun, id say my solution isnt half bad
