@@ -23,4 +23,4 @@ solve year=datetime("%Y") day=datetime("%-d"): (_run "1" year day) (_run "2" yea
 
 [private]
 _run part year day:
-    @$d = Get-ChildItem -Directory '{{year}}' -Filter '{{day}}-*' -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $d) { Write-Host 'no folder for {{year}} day {{day}}, run: just fetch {{year}} {{day}}'; exit 1 }; Write-Host '--- {{year}} day {{day}} part {{part}}'; go -C $d.FullName run ./part{{part}}
+    @$d = Get-ChildItem -Directory '{{year}}' -Filter '{{day}}-*' -ErrorAction SilentlyContinue | Select-Object -First 1; if (-not $d) { Write-Host 'no folder for {{year}} day {{day}}, run: just fetch {{year}} {{day}}'; exit 1 }; Write-Host '--- {{year}} day {{day}} part {{part}}'; $exe = Join-Path $env:TEMP 'aoc-{{year}}-{{day}}-part{{part}}.exe'; go -C $d.FullName build -o $exe ./part{{part}}; if ($LASTEXITCODE) { exit $LASTEXITCODE }; Push-Location $d.FullName; $sw = [Diagnostics.Stopwatch]::StartNew(); & $exe; $code = $LASTEXITCODE; $sw.Stop(); Pop-Location; Write-Host ('--- took {0:N2} ms' -f $sw.Elapsed.TotalMilliseconds); exit $code
