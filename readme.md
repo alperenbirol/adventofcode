@@ -6,3 +6,5 @@ turns out, shits get rusty yo, gotta do these more often, day 1 was not a good e
 day 2 was a tad bit more comfortable, although it was a noticeably easier puzzle
 
 yeesh day 3 kinda rough but fun, id say my solution isnt half bad
+
+DAY 5 WAS A BANGERRRR, I INSTANTLY reverted back to the time back then when I tried to write emulator stuff, this was fun, and my solution is probably as good and as elegant as it can get
